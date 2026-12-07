@@ -76,8 +76,9 @@
                             @if ($payment->notes) · {{ $payment->notes }} @endif
                         </p>
                         @if ($payment->proofUrl())
-                            <a href="{{ $payment->proofUrl() }}" target="_blank" rel="noopener"
-                               class="link-forest mt-2 inline-block text-sm font-semibold">Lihat bukti transfer ↗</a>
+                            <img src="{{ $payment->proofUrl() }}" alt="Bukti transfer {{ $payment->id }}"
+                                 class="mt-3 max-h-64 max-w-full rounded-xl border border-white/60 object-contain dark:border-white/10"
+                                 loading="lazy">
                         @endif
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -255,17 +256,24 @@
                 @else
                     <ul class="mt-4 space-y-2.5">
                         @foreach ($detail->payments as $payment)
-                            <li class="flex items-center justify-between gap-3 rounded-xl border border-white/50 bg-white/45 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-mountain-900 dark:text-white">
-                                        {{ $payment->provider_ref ?? '-' }} · {{ $payment->method->label() }}
-                                    </p>
-                                    <p class="text-xs text-mountain-500 dark:text-mist-400">{{ $payment->created_at->translatedFormat('d M Y H:i') }}</p>
+                            <li class="rounded-xl border border-white/50 bg-white/45 px-4 py-3 dark:border-white/10 dark:bg-white/5">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <p class="truncate text-sm font-semibold text-mountain-900 dark:text-white">
+                                            {{ $payment->provider_ref ?? '-' }} · {{ $payment->method->label() }}
+                                        </p>
+                                        <p class="text-xs text-mountain-500 dark:text-mist-400">{{ $payment->created_at->translatedFormat('d M Y H:i') }}</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-display font-extrabold text-mountain-900 dark:text-white">Rp{{ number_format($payment->amount) }}</p>
+                                        <x-badge-status :status="$payment->status->value" class="mt-1" />
+                                    </div>
                                 </div>
-                                <div class="text-right">
-                                    <p class="font-display font-extrabold text-mountain-900 dark:text-white">Rp{{ number_format($payment->amount) }}</p>
-                                    <x-badge-status :status="$payment->status->value" class="mt-1" />
-                                </div>
+                                @if ($payment->proofUrl())
+                                    <img src="{{ $payment->proofUrl() }}" alt="Bukti transfer {{ $payment->id }}"
+                                         class="mt-3 max-h-64 max-w-full rounded-xl border border-white/60 object-contain dark:border-white/10"
+                                         loading="lazy">
+                                @endif
                             </li>
                         @endforeach
                     </ul>
