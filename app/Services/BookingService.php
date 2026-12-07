@@ -11,6 +11,7 @@ use App\Models\Booking;
 use App\Models\BookingItem;
 use App\Models\Equipment;
 use App\Models\Package;
+use App\Models\Payment;
 use App\Models\User;
 use App\Models\Voucher;
 use App\Notifications\BookingStatusChanged;
@@ -329,11 +330,11 @@ class BookingService
     /**
      * Staff menyetujui pembayaran transfer/tunai → lunas + booking dikonfirmasi.
      */
-    public function confirmPayment(\App\Models\Payment $payment, User $staff, ?string $notes = null): Booking
+    public function confirmPayment(Payment $payment, User $staff, ?string $notes = null): Booking
     {
         $booking = DB::transaction(function () use ($payment, $staff, $notes) {
             $lockedBooking = Booking::query()->whereKey($payment->booking_id)->lockForUpdate()->first();
-            $lockedPayment = \App\Models\Payment::query()->whereKey($payment->id)->lockForUpdate()->first();
+            $lockedPayment = Payment::query()->whereKey($payment->id)->lockForUpdate()->first();
 
             if ($lockedPayment->status !== PaymentTransactionStatus::Pending) {
                 throw ValidationException::withMessages(['payment' => 'Pembayaran ini sudah diproses.']);
@@ -382,10 +383,10 @@ class BookingService
     /**
      * Staff menolak pembayaran → pembayaran gagal, user bisa bayar ulang.
      */
-    public function rejectPayment(\App\Models\Payment $payment, User $staff, string $reason): void
+    public function rejectPayment(Payment $payment, User $staff, string $reason): void
     {
         DB::transaction(function () use ($payment, $staff, $reason) {
-            $locked = \App\Models\Payment::query()->whereKey($payment->id)->lockForUpdate()->first();
+            $locked = Payment::query()->whereKey($payment->id)->lockForUpdate()->first();
 
             if ($locked->status !== PaymentTransactionStatus::Pending) {
                 throw ValidationException::withMessages(['payment' => 'Pembayaran ini sudah diproses.']);
