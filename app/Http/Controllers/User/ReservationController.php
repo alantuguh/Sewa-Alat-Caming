@@ -334,13 +334,33 @@ class ReservationController extends Controller
 
     private function payTransfer(Request $request, Booking $booking, int $amount, array $validated): RedirectResponse
     {
-        $path = $request->file('proof')->store('payments/proofs', 'public');
+        $path = $this->storeProof($request->file('proof'));
 
         $this->bookings->submitTransfer($booking, $path, $amount, $validated['notes'] ?? null);
 
         return redirect()
             ->route('user.reservation.payment', ['booking' => $booking->code])
             ->with('success', 'Bukti transfer terkirim. Menunggu verifikasi staff.');
+    }
+
+    /**
+     * Simpan bukti bayar. Filesystem host tertentu (mis. Vercel) read-only —
+     * bila gagal menulis file, simpan sebagai data URI base64 di database.
+     */
+    private function storeProof($file): string
+    {
+        try {
+            $path = $file->store('payments/proofs', 'public');
+            if ($path !== false && $path !== null) {
+                return $path;
+            }
+        } catch (\Throwable) {
+            // lanjut ke fallback base64
+        }
+
+        $mime = $file->getMimeType() ?: 'image/jpeg';
+
+        return 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($file->getRealPath()));
     }
 
     private function payCash(Booking $booking, int $amount): RedirectResponse

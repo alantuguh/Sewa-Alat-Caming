@@ -75,8 +75,8 @@
                             Dicatat {{ $payment->created_at->translatedFormat('d M Y H:i') }}
                             @if ($payment->notes) · {{ $payment->notes }} @endif
                         </p>
-                        @if ($payment->proof_path)
-                            <a href="{{ \Illuminate\Support\Facades\Storage::url($payment->proof_path) }}" target="_blank" rel="noopener"
+                        @if ($payment->proofUrl())
+                            <a href="{{ $payment->proofUrl() }}" target="_blank" rel="noopener"
                                class="link-forest mt-2 inline-block text-sm font-semibold">Lihat bukti transfer ↗</a>
                         @endif
                     </div>

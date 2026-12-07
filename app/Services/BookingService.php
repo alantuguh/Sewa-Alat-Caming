@@ -391,7 +391,7 @@ class BookingService
                 throw ValidationException::withMessages(['payment' => 'Pembayaran ini sudah diproses.']);
             }
 
-            if ($locked->proof_path) {
+            if ($locked->proof_path && ! str_starts_with($locked->proof_path, 'data:')) {
                 Storage::disk('public')->delete($locked->proof_path);
             }
 

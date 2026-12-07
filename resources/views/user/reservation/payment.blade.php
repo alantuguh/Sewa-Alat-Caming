@@ -194,8 +194,8 @@
                             <p class="mt-0.5 text-sm text-amber-800 dark:text-amber-200">
                                 {{ $booking->payments->first()?->method === 'transfer' ? 'Bukti transfer sudah terkirim. Staff akan memeriksa dalam 1×24 jam.' : 'Pembayaran tunai tercatat. Staff akan mengonfirmasi saat pengambilan.' }}
                             </p>
-                            @if ($booking->payments->first()?->proof_path)
-                                <img src="{{ Storage::url($booking->payments->first()->proof_path) }}" alt="Bukti pembayaran"
+                            @if ($booking->payments->first()?->proofUrl())
+                                <img src="{{ $booking->payments->first()->proofUrl() }}" alt="Bukti pembayaran"
                                      class="mt-3 max-h-48 rounded-xl border border-white/60 dark:border-white/10">
                             @endif
                         </div>

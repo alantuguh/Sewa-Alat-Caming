@@ -43,6 +43,23 @@ class Payment extends Model
         return $this->belongsTo(User::class, 'confirmed_by');
     }
 
+    /**
+     * URL bukti bayar: data URI base64 dipakai langsung,
+     * path file diarahkan ke storage public.
+     */
+    public function proofUrl(): ?string
+    {
+        if (! $this->proof_path) {
+            return null;
+        }
+
+        if (str_starts_with($this->proof_path, 'data:')) {
+            return $this->proof_path;
+        }
+
+        return \Illuminate\Support\Facades\Storage::url($this->proof_path);
+    }
+
     public static function methodLabel(string|PaymentMethod $method): string
     {
         $method = $method instanceof PaymentMethod ? $method->value : (string) $method;
