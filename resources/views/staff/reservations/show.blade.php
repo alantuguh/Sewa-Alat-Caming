@@ -258,7 +258,7 @@
                             <li class="flex items-center justify-between gap-3 rounded-xl border border-white/50 bg-white/45 px-4 py-3 dark:border-white/10 dark:bg-white/5">
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-semibold text-mountain-900 dark:text-white">
-                                        {{ $payment->provider_ref ?? '-' }} · {{ \App\Enums\PaymentMethod::tryFrom($payment->method)?->label() ?? $payment->method }}
+                                        {{ $payment->provider_ref ?? '-' }} · {{ $payment->method->label() }}
                                     </p>
                                     <p class="text-xs text-mountain-500 dark:text-mist-400">{{ $payment->created_at->translatedFormat('d M Y H:i') }}</p>
                                 </div>
