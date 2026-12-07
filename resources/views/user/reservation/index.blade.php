@@ -7,12 +7,14 @@
         <p class="mt-1.5 max-w-2xl text-sm text-mountain-600 dark:text-mist-300">Atur tanggal, cek stok &amp; harga, lalu ajukan — alat pilihanmu sudah di keranjang.</p>
     </x-slot>
 
+    <script type="application/json" id="reservation-initial">
+        @json(['items' => $initialItems, 'package_id' => $initialPackageId])
+    </script>
+
     <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8"
          x-data="reservationForm({
             checkUrl: '{{ route('user.reservation.check') }}',
             submitUrl: '{{ route('user.reservation.store') }}',
-            initialItems: @json($initialItems),
-            initialPackageId: @json($initialPackageId),
          })"
          x-on:error.window="showError($event.detail)">
 
