@@ -184,7 +184,9 @@
                                 Rp{{ number_format($item->daily_rate) }}
                                 <span class="text-xs font-medium text-mountain-500 dark:text-mist-400">/hari</span>
                             </p>
-                            <x-btn href="{{ route('public.catalog') }}" variant="secondary" size="sm">Sewa</x-btn>
+                            <x-btn href="{{ auth()->check() ? route('user.reservation.form', ['alat' => $item->id]) : route('login') }}" variant="secondary" size="sm">
+                                {{ auth()->check() ? 'Sewa' : 'Masuk untuk menyewa' }}
+                            </x-btn>
                         </div>
                     </div>
                 </article>
@@ -232,7 +234,7 @@
                             Rp{{ number_format($package->daily_rate) }}
                             <span class="text-xs font-medium text-mountain-500 dark:text-mist-400">/hari</span>
                         </p>
-                        <x-btn href="{{ route('user.reservation.form') }}" variant="primary" size="sm">Ambil Paket</x-btn>
+                        <x-btn href="{{ route('user.reservation.form', ['paket' => $package->id]) }}" variant="primary" size="sm">Ambil Paket</x-btn>
                     </div>
                 </article>
             @endforeach

@@ -87,7 +87,7 @@
                             </p>
 
                             @if ($available > 0)
-                                <x-btn href="{{ auth()->check() ? route('user.reservation.form') : route('login') }}" variant="primary" size="sm">
+                                <x-btn href="{{ auth()->check() ? route('user.reservation.form', ['alat' => $item->id]) : route('login') }}" variant="primary" size="sm">
                                     {{ auth()->check() ? 'Sewa' : 'Masuk untuk menyewa' }}
                                 </x-btn>
                             @else

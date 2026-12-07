@@ -8,12 +8,6 @@
     </x-slot>
 
     <div class="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
-        @if (! $hoursOpen)
-            <div class="mb-4 rounded-2xl border border-amber-300/60 bg-amber-50/80 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-                Basecamp sedang tutup sesuai jam operasional. Pembayaran akan diproses saat jam operasional buka.
-            </div>
-        @endif
-
         <div class="glass sheen overflow-hidden shadow-glass-lg">
             <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-5 wash-glacier">
                 <div class="flex items-center gap-3">
@@ -185,7 +179,7 @@
                         </label>
 
                         <div class="mt-4 flex items-center justify-end gap-3">
-                            <button type="submit" class="btn btn-primary" {{ $hoursOpen ? '' : 'disabled' }}>
+                            <button type="submit" class="btn btn-primary">
                                 <x-outdoor-icon name="dompet" class="h-4 w-4" /> Bayar Sekarang
                             </button>
                         </div>

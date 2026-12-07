@@ -13,7 +13,6 @@ use App\Models\Package;
 use App\Models\Setting;
 use App\Services\AvailabilityService;
 use App\Services\BookingService;
-use App\Services\OperationalHours;
 use App\Services\PricingService;
 use App\Support\Activity;
 use Illuminate\Contracts\View\View;
@@ -31,12 +30,49 @@ class ReservationController extends Controller
         private readonly BookingService $bookings,
     ) {}
 
-    public function index(): View
+    public function index(Request $request): View
     {
+        $initialItems = $this->resolveInitialItems($request->query('alat'));
+        $initialPackageId = $this->resolveInitialPackage($request->query('paket'));
+
         return view('user.reservation.index', [
             'packages' => Package::query()->with('items.equipment.category')->orderBy('id')->get(),
             'categories' => Category::query()->with(['equipment' => fn ($q) => $q->active()->orderBy('name')])->orderBy('name')->get(),
+            'initialItems' => $initialItems,
+            'initialPackageId' => $initialPackageId,
         ]);
+    }
+
+    /**
+     * @return array<int, array{equipment_id: int, qty: int}>
+     */
+    private function resolveInitialItems(mixed $param): array
+    {
+        if ($param === null || $param === '') {
+            return [];
+        }
+
+        $raw = is_array($param) ? $param : explode(',', (string) $param);
+        $ids = array_values(array_unique(array_filter(array_map('intval', $raw))));
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $equipment = Equipment::query()->active()->whereIn('id', $ids)->get();
+
+        return $equipment->map(fn (Equipment $item) => ['equipment_id' => $item->id, 'qty' => 1])->values()->all();
+    }
+
+    private function resolveInitialPackage(mixed $param): ?int
+    {
+        if ($param === null || $param === '') {
+            return null;
+        }
+
+        $package = Package::query()->withCount('items')->find((int) $param);
+
+        return $package && $package->items_count > 0 ? $package->id : null;
     }
 
     public function history(Request $request): View
@@ -231,7 +267,6 @@ class ReservationController extends Controller
             'booking' => $booking,
             'pendingPayment' => $booking->payments->first(fn ($p) => $p->status->value === 'pending'),
             'lastPayment' => $booking->payments->first(),
-            'hoursOpen' => OperationalHours::isOpenNow(),
         ]);
     }
 
@@ -272,8 +307,6 @@ class ReservationController extends Controller
     public function pay(Request $request, string $code): RedirectResponse
     {
         $booking = $this->ownedBooking($request)->where('code', $code)->firstOrFail();
-
-        OperationalHours::assertOpen();
 
         $validated = $request->validate([
             'method' => ['required', 'in:sandbox,transfer,cash'],

@@ -16,10 +16,11 @@ function userDefaults() {
 
 window.Alpine = Alpine;
 
-Alpine.data('reservationForm', ({ checkUrl, submitUrl }) => ({
-    mode: 'items',
-    items: [],
-    packageId: null,
+Alpine.data('reservationForm', ({ checkUrl, submitUrl, initialItems = [], initialPackageId = null }) => ({
+    mode: initialPackageId ? 'package' : 'items',
+    items: Array.isArray(initialItems) ? initialItems : [],
+    packageId: initialPackageId,
+    showPicker: !(initialItems?.length || initialPackageId),
     startDate: '',
     endDate: '',
     quote: null,
@@ -33,6 +34,22 @@ Alpine.data('reservationForm', ({ checkUrl, submitUrl }) => ({
         const d = new Date();
         d.setDate(d.getDate() + 2);
         this.endDate = d.toISOString().slice(0, 10);
+    },
+
+    removeItem(id) {
+        this.items = this.items.filter((item) => item.equipment_id !== id);
+        this.quote = null;
+    },
+
+    clearSelection() {
+        this.items = [];
+        this.packageId = null;
+        this.quote = null;
+        this.showPicker = true;
+    },
+
+    rupiah(n) {
+        return 'Rp' + Number(n).toLocaleString('id-ID');
     },
 
     toggleItem(id) {
@@ -71,10 +88,6 @@ Alpine.data('reservationForm', ({ checkUrl, submitUrl }) => ({
 
     clearQuote() {
         this.quote = null;
-    },
-
-    rupiah(n) {
-        return 'Rp' + Number(n).toLocaleString('id-ID');
     },
 
     showError(message) {

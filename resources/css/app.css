@@ -32,13 +32,6 @@
     .sky-page {
         position: relative;
         background-image: linear-gradient(180deg, #E8F1F2 0%, #F6FAFB 24%, #E0F2FE 62%, #CFE3E6 100%);
-        background-attachment: fixed;
-    }
-
-    @media (max-width: 767px) {
-        .sky-page {
-            background-attachment: scroll;
-        }
     }
 
     @keyframes twinkle {
