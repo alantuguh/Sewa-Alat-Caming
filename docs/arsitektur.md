@@ -13,7 +13,7 @@ app/
                   HandoverChecklist, Setting, ActivityLog
   Services/
     AvailabilityService   stok tersedia = total_stock − qty booking pending/confirmed
-                          pada rentang tanggal (lockForUpdate saat transaksi)
+                          pada rentang tanggal (lock baris saat transaksi, tanpa SUM+FOR UPDATE)
     PricingService        quote(days, total_price, deposit_total) per unit × hari
     BookingService        create booking + item (transaction, recheck stok),
                           payWithSandbox → payment success + booking confirmed

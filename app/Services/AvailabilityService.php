@@ -15,14 +15,19 @@ class AvailabilityService
      */
     public function reservedQty(Equipment $equipment, string $start, string $end): int
     {
-        return (int) DB::table('booking_items')
+        // PostgreSQL menolak FOR UPDATE pada query agregat (SUM).
+        // Kunci baris dulu tanpa agregat, baru jumlahkan di PHP.
+        $rows = DB::table('booking_items')
             ->join('bookings', 'bookings.id', '=', 'booking_items.booking_id')
             ->where('booking_items.equipment_id', $equipment->id)
             ->whereIn('bookings.status', [BookingStatus::Pending->value, BookingStatus::Confirmed->value])
             ->whereDate('bookings.start_date', '<=', $end)
             ->whereDate('bookings.end_date', '>=', $start)
+            ->select('booking_items.qty')
             ->lockForUpdate()
-            ->sum('booking_items.qty');
+            ->get();
+
+        return (int) $rows->sum('qty');
     }
 
     /**

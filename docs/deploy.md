@@ -98,4 +98,4 @@ Untuk Apache shared hosting: pastikan `.htaccess` di `public/` aktif (`AllowOver
 - **500 tanpa pesan** — `storage/logs/laravel.log`; hampir selalu permission `storage/` atau `APP_KEY` kosong.
 - **Halaman polos / CSS hilang** — `npm run build` belum jalan atau `APP_URL` salah sehingga aset Vite gagal dimuat.
 - **CSRF 419** — session/cache driver tidak jalan; pastikan tabel `sessions`/`cache` termigrasi.
-- **Stok salah hitung** — pastikan hanya MySQL yang dipakai bersamaan; `AvailabilityService` memakai `lockForUpdate` yang butuh InnoDB.
+- **Stok salah hitung** — pastikan hanya satu DB yang dipakai bersamaan; cek stok memakai lock baris (tanpa agregat `FOR UPDATE`, kompatibel MySQL & PostgreSQL).
