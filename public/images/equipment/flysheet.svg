@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Flysheet 3x4 meter">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf3e3"/>
+      <stop offset="1" stop-color="#f5dfbc"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="322" cy="76" r="34" fill="#ffd97a" opacity=".85"/>
+  <path d="M0 300 L0 234 L72 188 L144 228 L212 172 L284 224 L348 192 L400 234 L400 300 Z" fill="#e3c79a" opacity=".55"/>
+  <path d="M0 300 L0 258 L88 224 L174 260 L254 232 L334 264 L400 246 L400 300 Z" fill="#cfa877" opacity=".5"/>
+  <ellipse cx="200" cy="254" rx="140" ry="11" fill="#a07b4f" opacity=".3"/>
+  <path d="M200 96 L64 228 L86 240 L200 132 L314 240 L336 228 Z" fill="#2f705a"/>
+  <path d="M200 132 L314 240 L336 228 L200 96 Z" fill="#24584a" opacity=".5"/>
+  <path d="M64 228 L86 240 M314 240 L336 228" stroke="#ef9a3d" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#24584a" stroke-width="7" stroke-linecap="round">
+    <path d="M86 240 L86 254"/>
+    <path d="M314 240 L314 254"/>
+  </g>
+  <g stroke="#ef9a3d" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M70 200 L44 254"/>
+    <path d="M330 200 L356 254"/>
+    <path d="M200 96 L200 74"/>
+  </g>
+  <g fill="#24584a">
+    <rect x="38" y="248" width="9" height="12" rx="3"/>
+    <rect x="353" y="248" width="9" height="12" rx="3"/>
+  </g>
+  <path d="M200 74 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="#ef9a3d"/>
+  <path d="M120 208 Q200 186 280 208" stroke="#4a9078" stroke-width="3" fill="none" opacity=".7"/>
+</svg>

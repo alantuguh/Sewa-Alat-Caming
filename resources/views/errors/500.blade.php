@@ -1,0 +1,1 @@
+<x-error-shell code="{{ '500' }}" title="{{ 'Basecamp sedang berasap' }}" message="{{ 'Ada gangguan di dapur kami — tim sedang memperbaikinya. Coba beberapa saat lagi ya.' }}" primary-label="{{ 'Coba Lagi' }}" primary-href="{{ '/' }}" />

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Kompor portable gas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf0e6"/>
+      <stop offset="1" stop-color="#f6d9c2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 238 L74 196 L148 232 L216 182 L288 230 L350 202 L400 238 L400 300 Z" fill="#ecc6a8" opacity=".55"/>
+  <path d="M0 300 L0 262 L90 234 L178 264 L258 242 L338 268 L400 252 L400 300 Z" fill="#d8a781" opacity=".5"/>
+  <ellipse cx="200" cy="254" rx="140" ry="11" fill="#a56b42" opacity=".3"/>
+  <path d="M170 148 C186 132 184 116 172 104 C162 116 156 130 164 146 Z" fill="#ef9a3d" opacity="0"/>
+  <path d="M196 150 C214 132 212 112 198 98 C186 112 178 130 188 148 Z" fill="#ffd97a"/>
+  <path d="M196 148 C206 136 205 124 197 114 C190 124 186 136 192 147 Z" fill="#ef9a3d"/>
+  <g stroke="#24584a" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M138 176 L128 160"/>
+    <path d="M254 176 L264 160"/>
+    <path d="M196 172 L196 156"/>
+    <path d="M158 196 L234 196" opacity=".0"/>
+  </g>
+  <ellipse cx="196" cy="196" rx="62" ry="16" fill="#24584a"/>
+  <rect x="128" y="196" width="136" height="26" rx="12" fill="#2f705a"/>
+  <ellipse cx="196" cy="196" rx="62" ry="16" fill="#2f705a"/>
+  <ellipse cx="196" cy="194" rx="30" ry="9" fill="#24584a"/>
+  <rect x="176" y="222" width="40" height="10" rx="5" fill="#24584a"/>
+  <g stroke="#24584a" stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M150 214 L138 234"/>
+    <path d="M242 214 L254 234"/>
+  </g>
+  <rect x="284" y="176" width="62" height="76" rx="16" fill="#2f705a"/>
+  <rect x="284" y="176" width="62" height="76" rx="16" fill="none" stroke="#24584a" stroke-width="4"/>
+  <rect x="300" y="162" width="30" height="18" rx="7" fill="#24584a"/>
+  <rect x="292" y="206" width="46" height="16" rx="6" fill="#ef9a3d"/>
+  <path d="M264 210 Q280 206 284 214" stroke="#24584a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M292 236 L338 236" stroke="#4a9078" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="315" cy="171" r="4" fill="#ef9a3d"/>
+</svg>

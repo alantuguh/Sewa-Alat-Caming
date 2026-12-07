@@ -1,0 +1,1 @@
+<x-error-shell code="{{ '404' }}" title="{{ 'Kamu tersesat di jalur pendakian' }}" message="{{ 'Halaman yang kamu cari sepertinya tertimbun salju atau belum pernah dibuka. Istirahat dulu, lalu kembali ke jalur utama.' }}" primary-label="{{ 'Kembali ke Basecamp' }}" primary-href="{{ '/' }}" />

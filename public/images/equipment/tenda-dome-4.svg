@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Tenda dome 4 orang">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf6f0"/>
+      <stop offset="1" stop-color="#c6e3d5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 226 L64 176 L128 220 L196 156 L264 214 L330 176 L400 226 L400 300 Z" fill="#9ec9b6" opacity=".45"/>
+  <path d="M0 300 L0 252 L80 214 L160 254 L240 222 L320 260 L400 236 L400 300 Z" fill="#7db5a0" opacity=".5"/>
+  <ellipse cx="200" cy="252" rx="132" ry="12" fill="#4f8b74" opacity=".3"/>
+  <g stroke="#ef9a3d" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M126 166 L72 246"/>
+    <path d="M274 166 L328 246"/>
+  </g>
+  <g fill="#24584a">
+    <rect x="66" y="240" width="9" height="12" rx="3"/>
+    <rect x="325" y="240" width="9" height="12" rx="3"/>
+  </g>
+  <path d="M96 246 C104 152 148 112 200 108 C252 112 296 152 304 246 Z" fill="#2f705a"/>
+  <path d="M200 108 C252 112 296 152 304 246 L200 246 Z" fill="#24584a" opacity=".55"/>
+  <path d="M166 246 C170 192 180 168 200 158 C220 168 230 192 234 246 Z" fill="#f6faf7"/>
+  <path d="M200 158 C220 168 230 192 234 246 L200 246 Z" fill="#dbeee6"/>
+  <path d="M200 158 L200 246" stroke="#24584a" stroke-width="3"/>
+  <path d="M186 124 L200 108 L214 124 Z" fill="#ef9a3d"/>
+  <path d="M96 246 L304 246" stroke="#24584a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M132 200 Q200 186 268 200" stroke="#4a9078" stroke-width="3" fill="none" opacity=".7"/>
+</svg>

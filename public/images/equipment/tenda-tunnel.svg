@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Tenda tunnel 6 orang">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef7e8"/>
+      <stop offset="1" stop-color="#cfe6c2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 228 L66 178 L132 222 L200 158 L268 216 L336 180 L400 228 L400 300 Z" fill="#a8cd97" opacity=".5"/>
+  <path d="M0 300 L0 254 L84 216 L168 256 L248 224 L328 260 L400 238 L400 300 Z" fill="#83b573" opacity=".5"/>
+  <ellipse cx="204" cy="252" rx="146" ry="12" fill="#5c8b4d" opacity=".3"/>
+  <g stroke="#ef9a3d" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M120 150 L74 246"/>
+    <path d="M300 146 L346 246"/>
+  </g>
+  <g fill="#24584a">
+    <rect x="68" y="240" width="9" height="12" rx="3"/>
+    <rect x="343" y="240" width="9" height="12" rx="3"/>
+  </g>
+  <path d="M104 246 L104 178 C104 128 150 104 214 108 L318 148 C334 154 342 166 342 184 L342 246 Z" fill="#2f705a"/>
+  <path d="M214 108 L318 148 C334 154 342 166 342 184 L342 246 L214 246 Z" fill="#24584a" opacity=".45"/>
+  <path d="M104 246 L104 196 A54 54 0 0 1 212 196 L212 246 Z" fill="#f6faf7"/>
+  <path d="M158 142 L158 246" stroke="#24584a" stroke-width="4" opacity=".55"/>
+  <path d="M266 124 L266 246" stroke="#24584a" stroke-width="4" opacity=".55"/>
+  <path d="M212 196 L212 246" stroke="#24584a" stroke-width="3" opacity=".7"/>
+  <circle cx="204" cy="122" r="7" fill="#ef9a3d"/>
+  <path d="M104 246 L342 246" stroke="#24584a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M224 170 Q280 168 330 184" stroke="#4a9078" stroke-width="3" fill="none" opacity=".7"/>
+</svg>

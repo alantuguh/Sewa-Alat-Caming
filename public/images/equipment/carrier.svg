@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ransel carrier 60 liter">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef6e7"/>
+      <stop offset="1" stop-color="#d2e6c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 236 L72 194 L146 230 L214 178 L286 228 L348 198 L400 236 L400 300 Z" fill="#b3d3a0" opacity=".5"/>
+  <path d="M0 300 L0 260 L88 232 L176 262 L256 240 L336 266 L400 250 L400 300 Z" fill="#8fba7c" opacity=".5"/>
+  <ellipse cx="200" cy="254" rx="98" ry="11" fill="#5c874a" opacity=".3"/>
+  <path d="M132 142 C132 112 156 96 200 96 C244 96 268 112 268 142 L268 240 C268 250 260 256 250 256 L150 256 C140 256 132 250 132 240 Z" fill="#2f705a"/>
+  <path d="M200 96 C244 96 268 112 268 142 L268 240 C268 250 260 256 250 256 L200 256 Z" fill="#24584a" opacity=".45"/>
+  <path d="M136 148 C150 132 172 124 200 124 C228 124 250 132 264 148 L264 166 C248 152 226 146 200 146 C174 146 152 152 136 166 Z" fill="#24584a"/>
+  <rect x="156" y="180" width="88" height="60" rx="13" fill="#24584a"/>
+  <rect x="156" y="180" width="88" height="60" rx="13" fill="none" stroke="#4a9078" stroke-width="3"/>
+  <rect x="192" y="152" width="16" height="42" rx="6" fill="#ef9a3d"/>
+  <rect x="164" y="202" width="72" height="12" rx="6" fill="#ef9a3d"/>
+  <g fill="#24584a">
+    <rect x="186" y="206" width="28" height="14" rx="5"/>
+  </g>
+  <path d="M132 168 C112 184 108 214 116 244" stroke="#24584a" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M268 168 C288 184 292 214 284 244" stroke="#24584a" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M116 244 L126 244 M284 244 L274 244" stroke="#ef9a3d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M168 96 C170 82 182 74 200 74 C218 74 230 82 232 96" stroke="#24584a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="164" r="6" fill="#f6faf7"/>
+</svg>

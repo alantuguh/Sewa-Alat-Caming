@@ -1,0 +1,756 @@
+/* ============================================================================
+   TendaKu — Lapisan redesain visual (tema hutan & golden hour)
+   ----------------------------------------------------------------------------
+   ATURAN PENTING:
+   • File ini HANYA dimuat oleh resources/views/layouts/app.blade.php
+     (via @vite). Halaman login memakai layouts/guest.blade.php yang TIDAK
+     memuat file ini, sehingga tampilan & fungsi login tetap 100% seperti semula.
+   • Semua aturan di bawah di-scope di bawah kelas `.tk` pada <body> sebagai
+     pengaman kedua agar tidak bocor ke halaman lain.
+   • File ini murni lapisan tampilan: tidak ada perubahan logika, route,
+     struktur form, nama atribut, atau data.
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   1. Token warna
+   -------------------------------------------------------------------------- */
+.tk {
+    --tk-forest: #1f3d2b;
+    --tk-forest-deep: #16301f;
+    --tk-forest-ink: #10261a;
+    --tk-sage: #a8c3a0;
+    --tk-tent: #f26a21;
+    --tk-tent-light: #ff9147;
+    --tk-tent-dark: #d9540f;
+    --tk-cream: #f7f3ea;
+    --tk-ink: #1b1b1b;
+
+    color: var(--tk-ink);
+}
+
+.dark .tk {
+    color: #e7efe8;
+}
+
+.tk ::selection {
+    background: rgba(242, 106, 33, .28);
+}
+
+/* ----------------------------------------------------------------------------
+   2. Tipografi — heading Poppins, body Inter
+   -------------------------------------------------------------------------- */
+.tk .font-display,
+.tk h1, .tk h2, .tk h3, .tk h4 {
+    font-family: 'Poppins', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+}
+
+.tk .rich-text h2,
+.tk .rich-text h3 {
+    font-family: 'Poppins', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    color: var(--tk-forest);
+}
+
+.dark .tk .rich-text h2,
+.dark .tk .rich-text h3 {
+    color: var(--tk-sage);
+}
+
+.tk .rich-text p,
+.tk .rich-text ul {
+    color: #33413a;
+}
+
+.dark .tk .rich-text p,
+.dark .tk .rich-text ul {
+    color: #cfdcd0;
+}
+
+/* Warna teks utama diselaraskan ke palet redesain */
+.tk .text-mountain-900 {
+    color: var(--tk-ink);
+}
+
+.dark .tk .text-mountain-900 {
+    color: #f2f5f1;
+}
+
+.tk .text-dusk-600 {
+    color: #c25a15;
+}
+
+.tk .text-dusk-400 {
+    color: var(--tk-tent);
+}
+
+.dark .tk .text-dusk-600 {
+    color: var(--tk-tent-light);
+}
+
+/* ----------------------------------------------------------------------------
+   3. Latar halaman — krem lembut, banyak ruang
+   -------------------------------------------------------------------------- */
+.tk.sky-page {
+    background-image: linear-gradient(180deg, #f7f3ea 0%, #fbf9f4 32%, #f3f7f1 68%, #eaf1e8 100%);
+    background-attachment: fixed;
+}
+
+.dark .tk.sky-page {
+    background-image: linear-gradient(180deg, #0e1f16 0%, #12281c 45%, #0b1a12 100%);
+}
+
+/* Pesan flash tetap terlihat di atas latar hero */
+.tk .tk-flash-wrap {
+    position: relative;
+    z-index: 20;
+}
+
+/* ----------------------------------------------------------------------------
+   4. Navbar — transparan di atas hero, solid saat scroll
+   -------------------------------------------------------------------------- */
+.tk .tk-navbar > .glass-strong {
+    transition: background-color .35s ease, box-shadow .35s ease,
+        border-color .35s ease, backdrop-filter .35s ease;
+}
+
+/* Hanya halaman beranda (ada hero) yang memakai mode transparan */
+.tk .tk-navbar--hero > .glass-strong {
+    background-color: transparent;
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.tk .tk-navbar.is-scrolled > .glass-strong,
+.tk .tk-navbar--hero.is-scrolled > .glass-strong {
+    background-color: rgba(255, 255, 255, .88);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .82));
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border-color: rgba(31, 61, 43, .08);
+    box-shadow: 0 14px 34px -22px rgba(31, 61, 43, .55);
+}
+
+.dark .tk .tk-navbar.is-scrolled > .glass-strong,
+.dark .tk .tk-navbar--hero.is-scrolled > .glass-strong {
+    background-color: #10261a;
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: rgba(255, 255, 255, .1);
+    box-shadow: 0 14px 34px -22px rgba(0, 0, 0, .8);
+}
+
+/* Teks navbar saat transparan di atas foto hero */
+.tk .tk-navbar--hero:not(.is-scrolled) nav[aria-label] a:not(.btn) {
+    color: rgba(255, 255, 255, .92);
+}
+
+.tk .tk-navbar--hero:not(.is-scrolled) nav[aria-label] a:not(.btn):hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, .16);
+}
+
+.tk .tk-navbar--hero:not(.is-scrolled) .font-display {
+    color: #ffffff;
+}
+
+.tk .tk-navbar--hero:not(.is-scrolled) .btn-secondary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, .72);
+    background-color: rgba(255, 255, 255, .14);
+    box-shadow: none;
+}
+
+.tk .tk-navbar--hero:not(.is-scrolled) .btn-secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, .26);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+/* Panel menu mobile tetap terbaca saat navbar transparan */
+.tk .tk-navbar--hero:not(.is-scrolled) .tk-mobile-menu {
+    background-color: rgba(16, 38, 26, .96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.tk .tk-navbar--hero:not(.is-scrolled) .tk-mobile-menu a:not(.btn) {
+    color: rgba(255, 255, 255, .92);
+}
+
+.tk .tk-navbar--hero:not(.is-scrolled) .tk-mobile-menu a:not(.btn):hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, .16);
+}
+
+.tk .tk-navbar--hero:not(.is-scrolled) .tk-mobile-menu .btn-secondary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, .72);
+    background-color: rgba(255, 255, 255, .14);
+}
+
+/* ----------------------------------------------------------------------------
+   5. Hero beranda — foto golden hour + overlay gradien tipis
+   -------------------------------------------------------------------------- */
+.tk .tk-hero {
+    position: relative;
+    /* Tarik section ke bawah navbar transparan, kembalikan ruang konten */
+    margin-top: -4rem;
+    padding-top: 6.5rem;
+}
+
+@media (min-width: 640px) {
+    .tk .tk-hero {
+        padding-top: 7.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .tk .tk-hero {
+        padding-top: 8rem;
+    }
+}
+
+.tk .tk-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center 50%;
+    background-repeat: no-repeat;
+    background-color: #16301f;
+}
+
+.tk .tk-hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        180deg,
+        rgba(10, 26, 18, .58) 0%,
+        rgba(10, 26, 18, .3) 34%,
+        rgba(10, 26, 18, .36) 66%,
+        rgba(10, 26, 18, .7) 100%
+    );
+}
+
+/* Siluet SVG lama digantikan oleh foto hero */
+.tk .tk-hero-silhouette {
+    display: none;
+}
+
+/* Susunan ulang visual teks & tombol di atas foto (isi tidak berubah) */
+.tk .tk-hero-copy h1 {
+    color: #ffffff;
+    text-shadow: 0 2px 24px rgba(6, 20, 12, .45);
+}
+
+.tk .tk-hero-copy h1 span {
+    background-image: linear-gradient(90deg, #ffdca8 0%, #ff9147 48%, #f26a21 100%);
+}
+
+.tk .tk-hero-copy > p {
+    color: rgba(255, 255, 255, .9);
+}
+
+.tk .tk-hero-copy .btn-secondary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, .78);
+    background-color: rgba(255, 255, 255, .14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: none;
+}
+
+.tk .tk-hero-copy .btn-secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, .28);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.tk .tk-hero-copy .glass {
+    background-color: rgba(255, 255, 255, .78);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Tombol — utama oranye tenda, sekunder outline
+   -------------------------------------------------------------------------- */
+.tk .btn-primary {
+    background-image: linear-gradient(135deg, #ff9147 0%, #f26a21 52%, #d9540f 100%);
+    color: #ffffff;
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, .35),
+        inset 0 -10px 18px -12px rgba(120, 40, 0, .55),
+        0 10px 24px -10px rgba(242, 106, 33, .7);
+}
+
+.tk .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05) saturate(1.06);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, .5),
+        inset 0 -10px 18px -12px rgba(120, 40, 0, .5),
+        0 16px 32px -10px rgba(242, 106, 33, .85);
+}
+
+.tk .btn-primary:focus-visible {
+    outline-color: var(--tk-tent);
+}
+
+.tk .btn-secondary {
+    background-color: transparent;
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1.5px solid rgba(31, 61, 43, .45);
+    color: var(--tk-forest);
+    box-shadow: none;
+}
+
+.tk .btn-secondary:hover:not(:disabled) {
+    background-color: rgba(31, 61, 43, .08);
+    border-color: var(--tk-forest);
+    color: var(--tk-forest-deep);
+}
+
+.tk .btn-secondary:focus-visible {
+    outline-color: var(--tk-forest);
+}
+
+.dark .tk .btn-secondary {
+    border-color: rgba(168, 195, 160, .55);
+    color: #e7f0e4;
+}
+
+.dark .tk .btn-secondary:hover:not(:disabled) {
+    background-color: rgba(168, 195, 160, .16);
+    border-color: var(--tk-sage);
+    color: #ffffff;
+}
+
+/* Tombol sekunder di atas kartu gelap (kontak, footer) */
+.tk .glass-dark .btn-secondary,
+.tk footer .btn-secondary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, .7);
+    background-color: rgba(255, 255, 255, .08);
+}
+
+.tk .glass-dark .btn-secondary:hover:not(:disabled),
+.tk footer .btn-secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, .2);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.tk .btn-ghost {
+    color: var(--tk-forest);
+}
+
+.tk .btn-ghost:hover:not(:disabled) {
+    background-color: rgba(31, 61, 43, .08);
+}
+
+.dark .tk .btn-ghost {
+    color: var(--tk-sage);
+}
+
+.tk input[type="file"]::file-selector-button {
+    background-color: var(--tk-forest);
+}
+
+.tk input[type="file"]::file-selector-button:hover {
+    background-color: var(--tk-tent);
+}
+
+/* ----------------------------------------------------------------------------
+   7. Kartu — sudut membulat, bayangan lembut, hover naik halus
+   -------------------------------------------------------------------------- */
+.tk .glass {
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, .74);
+    background-image: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, .72) 0%,
+        rgba(255, 255, 255, .3) 42%,
+        rgba(255, 255, 255, .08) 100%
+    );
+    border-color: rgba(255, 255, 255, .8);
+    box-shadow:
+        0 20px 44px -26px rgba(31, 61, 43, .5),
+        0 4px 14px -8px rgba(31, 61, 43, .18),
+        inset 0 1px 0 0 rgba(255, 255, 255, .92);
+}
+
+.dark .tk .glass {
+    /* Tema malam: permukaan polos, tanpa efek glass.
+       Lebih terang dari panel `tk-cream` (#14301f) supaya kartu tetap terangkat. */
+    background-color: #1d422c;
+    background-image: none;
+    border-color: rgba(255, 255, 255, .12);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 16px 34px -24px rgba(0, 0, 0, .85);
+}
+
+.dark .tk .glass-strong {
+    background-color: #10261a;
+    background-image: none;
+    border-color: rgba(255, 255, 255, .1);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 8px 26px -14px rgba(0, 0, 0, .7);
+}
+
+/* Kilap diagonal disembunyikan di tema malam */
+.dark .tk .sheen::before {
+    opacity: 0;
+}
+
+.tk .lift {
+    transition: transform .32s cubic-bezier(.22, .61, .36, 1), box-shadow .32s ease;
+}
+
+.tk .lift:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 34px 58px -28px rgba(31, 61, 43, .55),
+        0 10px 22px -12px rgba(31, 61, 43, .22),
+        inset 0 1px 0 0 rgba(255, 255, 255, .95);
+}
+
+.dark .tk .lift:hover {
+    box-shadow: 0 28px 50px -26px rgba(0, 0, 0, .9);
+}
+
+/* Baris harga kartu: pemisah netral + jarak tetap ada walau kartu pendek */
+.tk .glass .tk-price-row {
+    border-top-color: rgba(31, 61, 43, .14);
+}
+
+.dark .tk .glass .tk-price-row {
+    border-top-color: rgba(255, 255, 255, .14);
+}
+
+/* Kartu paket: badge "Paket Hemat" menembus tepi atas, jangan sampai terpotong.
+   Kilap `.sheen::before` dimatikan karena ia ikut terpotong & bisa meluber
+   keluar kartu saat overflow dibuka. */
+.tk .tk-package-card {
+    overflow: visible;
+}
+
+.tk .tk-package-card.sheen::before {
+    display: none;
+}
+
+/* Foto kartu: sumber gambar persegi (736x736) — pakai kotak persegi supaya
+   `object-cover` tidak memotong kepala tenda / objek utama. */
+.tk .glass .tk-thumb {
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+/* ----------------------------------------------------------------------------
+   8. Chip kategori & status
+   -------------------------------------------------------------------------- */
+.tk .chip {
+    background-color: rgba(255, 255, 255, .82);
+    border: 1px solid rgba(31, 61, 43, .14);
+    color: var(--tk-forest);
+    box-shadow: none;
+}
+
+.tk .chip:hover,
+.tk .chip[aria-pressed="true"]:hover {
+    background-color: #ffffff;
+    border-color: rgba(31, 61, 43, .32);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -14px rgba(31, 61, 43, .6);
+}
+
+.tk .chip.is-active,
+.tk .chip[aria-pressed="true"] {
+    background-image: none;
+    background-color: var(--tk-forest);
+    color: var(--tk-cream);
+    border-color: var(--tk-forest);
+    box-shadow: 0 12px 24px -14px rgba(31, 61, 43, .9);
+}
+
+.dark .tk .chip {
+    background-color: #173424;
+    background-image: none;
+    border-color: rgba(168, 195, 160, .3);
+    color: #dce7dc;
+}
+
+.dark .tk .chip:hover {
+    background-color: #1d4030;
+    border-color: rgba(168, 195, 160, .55);
+}
+
+.dark .tk .chip.is-active,
+.dark .tk .chip[aria-pressed="true"] {
+    background-color: var(--tk-tent);
+    color: #ffffff;
+    border-color: var(--tk-tent);
+    box-shadow: 0 12px 24px -14px rgba(242, 106, 33, .9);
+}
+
+/* ----------------------------------------------------------------------------
+   9. Form & input
+   -------------------------------------------------------------------------- */
+.tk input.input-glass,
+.tk select.input-glass,
+.tk textarea.input-glass {
+    background-color: #ffffff;
+    border: 1px solid rgba(31, 61, 43, .16);
+    border-radius: 12px;
+    padding: .7rem .95rem;
+    color: var(--tk-ink);
+    box-shadow: inset 0 1px 2px -1px rgba(31, 61, 43, .1);
+}
+
+.tk input.input-glass::placeholder,
+.tk textarea.input-glass::placeholder {
+    color: #94a89a;
+}
+
+.tk input.input-glass:hover,
+.tk select.input-glass:hover,
+.tk textarea.input-glass:hover {
+    border-color: rgba(31, 61, 43, .32);
+}
+
+.tk input.input-glass:focus,
+.tk select.input-glass:focus,
+.tk textarea.input-glass:focus {
+    background-color: #ffffff;
+    border-color: var(--tk-tent);
+    box-shadow: 0 0 0 3px rgba(242, 106, 33, .22);
+}
+
+.dark .tk input.input-glass,
+.dark .tk select.input-glass,
+.dark .tk textarea.input-glass {
+    background-color: #12281c;
+    background-image: none;
+    border-color: rgba(168, 195, 160, .3);
+    color: #e7efe8;
+    box-shadow: inset 0 1px 2px -1px rgba(0, 0, 0, .5);
+}
+
+.dark .tk input.input-glass::placeholder,
+.dark .tk textarea.input-glass::placeholder {
+    color: #8fa894;
+}
+
+.dark .tk input.input-glass:focus,
+.dark .tk select.input-glass:focus,
+.dark .tk textarea.input-glass:focus {
+    background-color: #10261a;
+    border-color: var(--tk-tent-light);
+    box-shadow: 0 0 0 3px rgba(242, 106, 33, .3);
+}
+
+.tk input.input-glass[aria-invalid="true"],
+.tk select.input-glass[aria-invalid="true"],
+.tk textarea.input-glass[aria-invalid="true"] {
+    border-color: #e11d48;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, .18);
+}
+
+/* ----------------------------------------------------------------------------
+   10. Tabel
+   -------------------------------------------------------------------------- */
+.tk .zebra thead th {
+    background-color: rgba(31, 61, 43, .07);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: var(--tk-forest);
+    border-bottom: 1px solid rgba(31, 61, 43, .16);
+    letter-spacing: .08em;
+}
+
+.tk .zebra tbody tr:nth-child(even) {
+    background-color: rgba(31, 61, 43, .04);
+}
+
+.tk .zebra tbody tr:nth-child(odd) {
+    background-color: rgba(255, 255, 255, .55);
+}
+
+.tk .zebra tbody tr:hover {
+    background-color: rgba(168, 195, 160, .32);
+}
+
+.dark .tk .zebra thead th {
+    background-color: rgba(168, 195, 160, .12);
+    color: var(--tk-sage);
+    border-bottom-color: rgba(168, 195, 160, .28);
+}
+
+.dark .tk .zebra tbody tr:nth-child(even) {
+    background-color: #173424;
+}
+
+.dark .tk .zebra tbody tr:nth-child(odd) {
+    background-color: #14301f;
+}
+
+.dark .tk .zebra tbody tr:hover {
+    background-color: rgba(168, 195, 160, .14);
+}
+
+/* ----------------------------------------------------------------------------
+   11. Ruang section + panel krem
+   -------------------------------------------------------------------------- */
+.tk .tk-section {
+    position: relative;
+    padding-top: clamp(3.25rem, 5.5vw, 5rem);
+    padding-bottom: clamp(3.25rem, 5.5vw, 5rem);
+}
+
+.tk .tk-cream::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 28px;
+    background-color: var(--tk-cream);
+    border: 1px solid rgba(31, 61, 43, .07);
+    box-shadow: 0 30px 70px -48px rgba(31, 61, 43, .6);
+}
+
+.tk .tk-cream > * {
+    position: relative;
+    z-index: 1;
+}
+
+.dark .tk .tk-cream::before {
+    background-color: #14301f;
+    border-color: rgba(255, 255, 255, .09);
+    box-shadow: 0 30px 70px -48px rgba(0, 0, 0, .9);
+}
+
+/* Header halaman (slot header) */
+.tk .tk-page-head {
+    background-color: rgba(247, 243, 234, .92);
+    border-bottom-color: rgba(31, 61, 43, .08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .tk .tk-page-head {
+    background-color: #0e1f16;
+    border-bottom-color: rgba(255, 255, 255, .09);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* ----------------------------------------------------------------------------
+   12. Tautan
+   -------------------------------------------------------------------------- */
+.tk .link-forest {
+    color: var(--tk-forest);
+}
+
+.tk .link-forest:hover {
+    color: var(--tk-tent);
+}
+
+.dark .tk .link-forest {
+    color: var(--tk-sage);
+}
+
+.dark .tk .link-forest:hover {
+    color: var(--tk-tent-light);
+}
+
+/* ----------------------------------------------------------------------------
+   13. Footer
+   -------------------------------------------------------------------------- */
+.tk footer {
+    background-image: linear-gradient(180deg, #1f3d2b 0%, #16301f 55%, #10261a 100%);
+    color: #dce7dc;
+}
+
+.dark .tk footer {
+    background-image: linear-gradient(180deg, #0e1f16 0%, #0a170f 100%);
+}
+
+.tk footer > svg {
+    fill: #1f3d2b;
+}
+
+.dark .tk footer > svg {
+    fill: #0e1f16;
+}
+
+.tk footer .font-display {
+    color: #ffffff;
+}
+
+.tk footer h3 {
+    color: var(--tk-tent-light);
+    letter-spacing: .14em;
+}
+
+.tk footer p,
+.tk footer li {
+    color: #c6d6c7;
+}
+
+.tk footer a {
+    color: #dce7dc;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.tk footer a:hover {
+    color: #ffffff;
+}
+
+.tk footer .border-t {
+    border-top-color: rgba(255, 255, 255, .14);
+}
+
+/* ----------------------------------------------------------------------------
+   14. Animasi fade-in saat scroll
+   -------------------------------------------------------------------------- */
+.tk .tk-reveal {
+    opacity: 0;
+    translate: 0 16px;
+    transition: opacity .65s ease, translate .65s cubic-bezier(.22, .61, .36, 1);
+    will-change: opacity, translate;
+}
+
+.tk .tk-reveal.tk-in {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* ----------------------------------------------------------------------------
+   15. Hormati preferensi gerak berkurang
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .tk .tk-reveal,
+    .tk .tk-reveal.tk-in {
+        opacity: 1 !important;
+        translate: none !important;
+        transition: none !important;
+    }
+
+    .tk .lift,
+    .tk .lift:hover,
+    .tk .chip,
+    .tk .chip:hover,
+    .tk .btn {
+        transition: none !important;
+    }
+
+    .tk .lift:hover,
+    .tk .chip:hover {
+        transform: none !important;
+    }
+}

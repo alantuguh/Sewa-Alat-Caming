@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Kursi lipat camping">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e8"/>
+      <stop offset="1" stop-color="#f6dcbe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 236 L72 194 L144 230 L212 178 L284 226 L346 198 L400 236 L400 300 Z" fill="#eccba4" opacity=".55"/>
+  <path d="M0 300 L0 260 L88 232 L176 262 L256 240 L336 266 L400 250 L400 300 Z" fill="#d8ae7e" opacity=".5"/>
+  <ellipse cx="200" cy="256" rx="126" ry="11" fill="#a5764a" opacity=".3"/>
+  <path d="M236 96 L262 186" stroke="#24584a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M148 186 L266 186" stroke="#24584a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M232 104 L150 182 L258 182 Z" fill="#2f705a"/>
+  <path d="M232 104 L150 182 L204 182 Z" fill="#4a9078"/>
+  <rect x="140" y="176" width="132" height="16" rx="7" fill="#2f705a"/>
+  <rect x="140" y="176" width="132" height="7" rx="3.5" fill="#4a9078"/>
+  <g stroke="#24584a" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M152 192 L246 254"/>
+    <path d="M246 192 L152 254"/>
+  </g>
+  <circle cx="200" cy="223" r="7" fill="#ef9a3d"/>
+  <g fill="#ef9a3d">
+    <rect x="144" y="248" width="16" height="9" rx="4"/>
+    <rect x="240" y="248" width="16" height="9" rx="4"/>
+  </g>
+  <path d="M240 132 L266 136" stroke="#ef9a3d" stroke-width="6" stroke-linecap="round"/>
+</svg>

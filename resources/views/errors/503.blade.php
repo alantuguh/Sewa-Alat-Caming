@@ -1,0 +1,1 @@
+<x-error-shell code="{{ '503' }}" title="{{ 'Basecamp sedang tutup sementara' }}" message="{{ 'Server sedang istirahat untuk perawatan. Sebentar lagi kami buka kembali.' }}" primary-label="{{ 'Kembali ke Basecamp' }}" primary-href="{{ '/' }}" />

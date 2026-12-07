@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Powerbank 10.000mAh">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f4f7"/>
+      <stop offset="1" stop-color="#c3dfe8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 238 L74 196 L148 232 L216 182 L288 230 L350 202 L400 238 L400 300 Z" fill="#a5cbd7" opacity=".5"/>
+  <path d="M0 300 L0 262 L90 234 L178 264 L258 242 L338 268 L400 252 L400 300 Z" fill="#7fabba" opacity=".5"/>
+  <ellipse cx="200" cy="254" rx="88" ry="11" fill="#47798a" opacity=".3"/>
+  <rect x="140" y="80" width="120" height="172" rx="20" fill="#2f705a"/>
+  <rect x="140" y="80" width="120" height="172" rx="20" fill="none" stroke="#24584a" stroke-width="4"/>
+  <rect x="152" y="94" width="96" height="64" rx="10" fill="#24584a"/>
+  <g fill="#7fd6a8">
+    <rect x="162" y="112" width="16" height="30" rx="3"/>
+    <rect x="184" y="106" width="16" height="36" rx="3"/>
+    <rect x="206" y="100" width="16" height="42" rx="3"/>
+  </g>
+  <rect x="228" y="118" width="10" height="18" rx="3" fill="#ef9a3d"/>
+  <path d="M212 176 L188 212 L202 212 L196 240 L222 202 L208 202 Z" fill="#ffd97a"/>
+  <g fill="#24584a">
+    <rect x="158" y="240" width="30" height="10" rx="5"/>
+    <rect x="196" y="240" width="18" height="10" rx="5"/>
+  </g>
+  <g fill="#ef9a3d">
+    <circle cx="246" cy="176" r="5"/>
+    <circle cx="246" cy="192" r="5"/>
+  </g>
+  <path d="M150 88 L250 88" stroke="#4a9078" stroke-width="5" stroke-linecap="round"/>
+  <rect x="164" y="66" width="72" height="16" rx="8" fill="#24584a"/>
+</svg>

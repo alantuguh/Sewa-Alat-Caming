@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Nesting set peralatan masak">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f6f0"/>
+      <stop offset="1" stop-color="#d6e4d1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 238 L74 196 L148 232 L216 182 L288 230 L350 202 L400 238 L400 300 Z" fill="#b9d0b2" opacity=".55"/>
+  <path d="M0 300 L0 262 L90 234 L178 264 L258 242 L338 268 L400 252 L400 300 Z" fill="#96b48e" opacity=".5"/>
+  <ellipse cx="200" cy="256" rx="134" ry="11" fill="#5e7c58" opacity=".3"/>
+  <rect x="112" y="176" width="150" height="66" rx="14" fill="#2f705a"/>
+  <path d="M112 226 L262 226 L262 228 C262 236 256 242 248 242 L126 242 C118 242 112 236 112 228 Z" fill="#24584a" opacity=".5"/>
+  <rect x="104" y="162" width="166" height="18" rx="9" fill="#24584a"/>
+  <rect x="166" y="150" width="42" height="14" rx="7" fill="#24584a"/>
+  <circle cx="187" cy="146" r="8" fill="#ef9a3d"/>
+  <rect x="80" y="190" width="36" height="15" rx="7.5" fill="#24584a"/>
+  <rect x="258" y="190" width="36" height="15" rx="7.5" fill="#24584a"/>
+  <rect x="132" y="118" width="110" height="46" rx="11" fill="#4a9078"/>
+  <rect x="126" y="106" width="122" height="16" rx="8" fill="#2f705a"/>
+  <rect x="168" y="96" width="38" height="12" rx="6" fill="#2f705a"/>
+  <circle cx="187" cy="92" r="7" fill="#ef9a3d"/>
+  <rect x="106" y="132" width="30" height="13" rx="6.5" fill="#24584a"/>
+  <path d="M286 246 L316 138" stroke="#24584a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M312 146 L324 118" stroke="#24584a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M286 246 L316 138" stroke="#ef9a3d" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <path d="M122 200 L252 200" stroke="#4a9078" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+</svg>

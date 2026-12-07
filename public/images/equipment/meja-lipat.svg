@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Meja lipat camping">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef8e6"/>
+      <stop offset="1" stop-color="#d0e7c0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 236 L72 192 L146 230 L214 176 L286 226 L348 196 L400 236 L400 300 Z" fill="#aed19a" opacity=".5"/>
+  <path d="M0 300 L0 260 L88 230 L176 262 L256 238 L336 266 L400 248 L400 300 Z" fill="#8bb878" opacity=".5"/>
+  <ellipse cx="200" cy="256" rx="136" ry="11" fill="#5f8b4a" opacity=".3"/>
+  <rect x="66" y="146" width="268" height="24" rx="9" fill="#2f705a"/>
+  <rect x="66" y="146" width="268" height="10" rx="5" fill="#4a9078"/>
+  <g stroke="#24584a" stroke-width="3" opacity=".5">
+    <path d="M130 150 L130 168"/>
+    <path d="M200 150 L200 168"/>
+    <path d="M270 150 L270 168"/>
+  </g>
+  <g stroke="#24584a" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M96 170 L158 252"/>
+    <path d="M158 170 L96 252"/>
+    <path d="M242 170 L304 252"/>
+    <path d="M304 170 L242 252"/>
+  </g>
+  <path d="M128 214 L272 214" stroke="#24584a" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#ef9a3d">
+    <rect x="88" y="246" width="16" height="9" rx="4"/>
+    <rect x="150" y="246" width="16" height="9" rx="4"/>
+    <rect x="234" y="246" width="16" height="9" rx="4"/>
+    <rect x="296" y="246" width="16" height="9" rx="4"/>
+  </g>
+  <path d="M74 146 L326 146" stroke="#ef9a3d" stroke-width="4" stroke-linecap="round"/>
+</svg>

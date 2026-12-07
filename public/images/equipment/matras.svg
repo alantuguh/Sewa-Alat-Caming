@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Matras camping duplex">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f8f6"/>
+      <stop offset="1" stop-color="#c2e8e3"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M0 300 L0 234 L70 190 L140 228 L208 174 L278 224 L344 192 L400 234 L400 300 Z" fill="#9fd3cc" opacity=".5"/>
+  <path d="M0 300 L0 258 L86 226 L172 260 L252 234 L332 264 L400 246 L400 300 Z" fill="#7cbcb4" opacity=".5"/>
+  <ellipse cx="200" cy="252" rx="146" ry="11" fill="#4e938a" opacity=".3"/>
+  <path d="M64 236 L64 190 C64 168 84 156 112 156 L152 156 C176 156 190 168 190 188 L190 236 Z" fill="#4a9078"/>
+  <rect x="70" y="176" width="270" height="62" rx="28" fill="#2f705a"/>
+  <path d="M64 190 C64 168 84 156 112 156 L152 156 C176 156 190 168 190 188 L190 196 L64 196 Z" fill="#4a9078"/>
+  <path d="M78 178 Q110 164 150 174" stroke="#f6faf7" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>
+  <g stroke="#24584a" stroke-width="4" fill="none" opacity=".7">
+    <path d="M148 178 Q154 208 148 236"/>
+    <path d="M196 176 Q202 208 196 238"/>
+    <path d="M244 176 Q250 208 244 238"/>
+    <path d="M292 178 Q298 208 292 236"/>
+  </g>
+  <rect x="316" y="182" width="14" height="14" rx="4" fill="#ef9a3d"/>
+  <circle cx="323" cy="189" r="3.5" fill="#24584a"/>
+  <path d="M80 214 L330 214" stroke="#24584a" stroke-width="3" opacity=".4"/>
+  <path d="M70 236 L334 236" stroke="#24584a" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+</svg>

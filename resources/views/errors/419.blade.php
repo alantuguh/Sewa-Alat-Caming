@@ -1,0 +1,1 @@
+<x-error-shell code="{{ '419' }}" title="{{ 'Peta lama, peta baru' }}" message="{{ 'Halaman kedaluwarsa karena terlalu lama diam di tas. Muat ulang untuk mendapatkan peta terbaru.' }}" primary-label="{{ 'Muat Ulang' }}" primary-href="{{ '/' }}" />

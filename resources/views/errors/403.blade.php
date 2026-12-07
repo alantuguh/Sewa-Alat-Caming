@@ -1,0 +1,1 @@
+<x-error-shell code="{{ '403' }}" title="{{ 'Jalur ini tertutup untukmu' }}" message="{{ 'Sepertinya area ini hanya untuk kelas pendaki tertentu. Akunmu belum punya izin masuk ke sini.' }}" primary-label="{{ 'Kembali ke Basecamp' }}" primary-href="{{ '/' }}" />

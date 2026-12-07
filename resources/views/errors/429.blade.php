@@ -1,0 +1,1 @@
+<x-error-shell code="{{ '429' }}" title="{{ 'Turun dulu, napas dulu' }}" message="{{ 'Terlalu banyak permintaan beruntun. Tunggu sebentar sebelum mencoba lagi ya.' }}" primary-label="{{ 'Kembali ke Basecamp' }}" primary-href="{{ '/' }}" />
