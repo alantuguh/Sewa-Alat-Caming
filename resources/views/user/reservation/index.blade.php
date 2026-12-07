@@ -31,7 +31,7 @@
             </button>
         </div>
 
-        <form @submit.prevent="submit()" class="mt-5 grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+        <form @submit.prevent="submit()" class="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
             {{-- Kolom pilihan / keranjang --}}
             <div class="space-y-4">
                 {{-- Ringkasan keranjang (alat/paket sudah dipilih, tanpa pilih ulang) --}}
@@ -232,7 +232,7 @@
                     <h3 class="font-display font-bold text-mountain-900 dark:text-white">Perkiraan Biaya</h3>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                     <div>
                         <label for="res-start" class="text-xs font-bold uppercase tracking-wider text-mountain-600 dark:text-mist-400">Mulai</label>
                         <input id="res-start" type="date" x-model="startDate" @change="clearQuote()" min="{{ now()->toDateString() }}"
